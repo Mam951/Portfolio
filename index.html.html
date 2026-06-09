@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Manel Alouache — e-Portfolio BUT GEA GC2F</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bordeaux: #8B1A2E;
+    --bordeaux-light: #a82038;
+    --slate: #2C2C2C;
+    --cream: #F8F7F4;
+    --honey: #C9933A;
+    --muted: #6B6B6B;
+    --border: #E2DDD6;
+    --white: #FFFFFF;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Inter', sans-serif; background: var(--cream); color: var(--slate); line-height: 1.6; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(248,247,244,0.95); backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 5%; height: 64px;
+  }
+  .nav-logo { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 1.1rem; color: var(--bordeaux); letter-spacing: 0.02em; }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { text-decoration: none; font-size: 0.85rem; font-weight: 500; color: var(--slate); letter-spacing: 0.04em; text-transform: uppercase; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--bordeaux); }
+  .nav-cta { background: var(--bordeaux); color: var(--white) !important; padding: 0.45rem 1.1rem; border-radius: 2px; }
+  .nav-cta:hover { background: var(--bordeaux-light); color: var(--white) !important; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh; display: flex; flex-direction: column; justify-content: center;
+    padding: 100px 5% 60px; position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: ''; position: absolute; right: -5%; top: 20%; width: 45vw; height: 45vw;
+    border-radius: 50%; background: var(--bordeaux); opacity: 0.04; pointer-events: none;
+  }
+  .hero-eyebrow { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--bordeaux); margin-bottom: 1.2rem; }
+  .hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(2.8rem, 6vw, 5rem); line-height: 1.1; color: var(--slate); margin-bottom: 0.5rem; }
+  .hero h1 span { color: var(--bordeaux); }
+  .hero-subtitle { font-size: 1.1rem; color: var(--muted); max-width: 520px; margin: 1.2rem 0 2.5rem; font-weight: 300; }
+  .hero-meta { display: flex; gap: 2.5rem; flex-wrap: wrap; margin-bottom: 3.5rem; font-size: 0.82rem; color: var(--muted); }
+  .hero-meta strong { color: var(--slate); display: block; font-size: 0.9rem; }
+
+  /* KPI STRIP — signature element */
+  .kpi-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1.5px; margin-top: 1rem; }
+  .kpi-card { background: var(--white); padding: 1.4rem 1.2rem; border-top: 3px solid var(--border); position: relative; }
+  .kpi-card.ok { border-top-color: #2e7d32; }
+  .kpi-card.warn { border-top-color: var(--honey); }
+  .kpi-card.bad { border-top-color: var(--bordeaux); }
+  .kpi-val { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700; color: var(--slate); line-height: 1; }
+  .kpi-label { font-size: 0.72rem; color: var(--muted); margin-top: 0.3rem; text-transform: uppercase; letter-spacing: 0.08em; }
+  .kpi-bar { height: 3px; background: var(--border); margin-top: 0.8rem; border-radius: 2px; overflow: hidden; }
+  .kpi-bar-fill { height: 100%; background: var(--bordeaux); border-radius: 2px; width: 0; transition: width 1.5s ease; }
+  .kpi-card.ok .kpi-bar-fill { background: #2e7d32; }
+  .kpi-card.warn .kpi-bar-fill { background: var(--honey); }
+
+  /* SECTIONS */
+  section { padding: 90px 5%; }
+  .section-label { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--bordeaux); margin-bottom: 0.8rem; }
+  .section-title { font-family: 'Playfair Display', serif; font-size: clamp(1.8rem, 4vw, 2.8rem); line-height: 1.15; color: var(--slate); margin-bottom: 1.5rem; }
+  .section-intro { font-size: 1rem; color: var(--muted); max-width: 620px; line-height: 1.8; margin-bottom: 3rem; }
+
+  /* COMPETENCES GRID */
+  .comp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1px; background: var(--border); }
+  .comp-card { background: var(--white); padding: 2rem; position: relative; transition: background 0.2s; cursor: default; }
+  .comp-card:hover { background: #fdfcfb; }
+  .comp-number { font-family: 'Playfair Display', serif; font-size: 3rem; font-weight: 900; color: var(--border); line-height: 1; margin-bottom: 0.5rem; }
+  .comp-name { font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; color: var(--bordeaux); margin-bottom: 0.5rem; }
+  .comp-title { font-size: 1rem; font-weight: 600; color: var(--slate); margin-bottom: 0.8rem; line-height: 1.3; }
+  .comp-desc { font-size: 0.86rem; color: var(--muted); line-height: 1.7; }
+  .comp-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1rem; }
+  .tag { font-size: 0.7rem; padding: 0.2rem 0.6rem; border: 1px solid var(--border); color: var(--muted); border-radius: 20px; }
+
+  /* MISSIONS / SAÉ */
+  .missions-list { display: flex; flex-direction: column; gap: 1px; background: var(--border); }
+  .mission-row { background: var(--white); display: grid; grid-template-columns: 220px 1fr auto; align-items: center; gap: 2rem; padding: 1.6rem 2rem; transition: background 0.2s; }
+  .mission-row:hover { background: #fdfcfb; }
+  .mission-type { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--bordeaux); font-weight: 600; }
+  .mission-org { font-size: 0.8rem; color: var(--muted); margin-top: 0.2rem; }
+  .mission-name { font-size: 0.95rem; font-weight: 600; color: var(--slate); margin-bottom: 0.3rem; }
+  .mission-detail { font-size: 0.82rem; color: var(--muted); line-height: 1.5; }
+  .mission-badge { font-size: 0.7rem; padding: 0.3rem 0.8rem; background: var(--cream); border: 1px solid var(--border); color: var(--muted); white-space: nowrap; border-radius: 2px; }
+
+  /* SWOT-STYLE RESULTS */
+  .results-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--border); max-width: 800px; }
+  .results-cell { background: var(--white); padding: 1.8rem; }
+  .results-cell h4 { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.15em; font-weight: 600; margin-bottom: 1rem; }
+  .results-cell.forces h4 { color: #2e7d32; }
+  .results-cell.faiblesses h4 { color: var(--bordeaux); }
+  .results-cell.opps h4 { color: var(--honey); }
+  .results-cell.menaces h4 { color: var(--slate); }
+  .results-cell ul { list-style: none; font-size: 0.82rem; color: var(--muted); display: flex; flex-direction: column; gap: 0.4rem; }
+  .results-cell ul li::before { content: '→ '; color: currentColor; }
+  .results-cell.forces ul li::before { color: #2e7d32; }
+  .results-cell.faiblesses ul li::before { color: var(--bordeaux); }
+  .results-cell.opps ul li::before { color: var(--honey); }
+
+  /* ABOUT / PITCH */
+  .about-layout { display: grid; grid-template-columns: 1fr 1.4fr; gap: 5rem; align-items: start; }
+  .about-left { position: sticky; top: 80px; }
+  .avatar-block { width: 100%; aspect-ratio: 3/4; background: var(--border); display: flex; align-items: center; justify-content: center; font-size: 4rem; margin-bottom: 1.5rem; border-radius: 2px; overflow: hidden; }
+  .about-name { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 700; color: var(--slate); }
+  .about-role { font-size: 0.82rem; color: var(--muted); margin-top: 0.3rem; }
+  .cv-btn { display: inline-block; margin-top: 1.5rem; padding: 0.7rem 1.5rem; background: var(--bordeaux); color: var(--white); font-size: 0.82rem; font-weight: 600; text-decoration: none; letter-spacing: 0.08em; text-transform: uppercase; transition: background 0.2s; }
+  .cv-btn:hover { background: var(--bordeaux-light); }
+  .pitch-block { font-size: 1.05rem; color: var(--slate); line-height: 1.85; }
+  .pitch-block p + p { margin-top: 1.2rem; }
+  .pitch-highlight { font-family: 'Playfair Display', serif; font-size: 1.6rem; font-style: italic; color: var(--bordeaux); line-height: 1.35; margin: 2rem 0; }
+  .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--border); margin-top: 2.5rem; }
+  .info-cell { background: var(--cream); padding: 1rem 1.2rem; }
+  .info-cell dt { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); margin-bottom: 0.2rem; }
+  .info-cell dd { font-size: 0.88rem; font-weight: 600; color: var(--slate); }
+
+  /* FOOTER */
+  footer { background: var(--slate); color: rgba(255,255,255,0.5); padding: 3rem 5%; font-size: 0.8rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+  footer strong { color: var(--white); }
+
+  /* DIVIDERS */
+  .divider { width: 48px; height: 2px; background: var(--bordeaux); margin: 1.5rem 0; }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .about-layout { grid-template-columns: 1fr; gap: 2rem; }
+    .about-left { position: static; }
+    .mission-row { grid-template-columns: 1fr; gap: 0.5rem; }
+    .results-grid { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+  }
+
+  /* ANIMATION */
+  @media (prefers-reduced-motion: no-preference) {
+    .kpi-val { opacity: 0; transform: translateY(8px); animation: fadeUp 0.5s forwards; }
+    .kpi-card:nth-child(1) .kpi-val { animation-delay: 0.1s; }
+    .kpi-card:nth-child(2) .kpi-val { animation-delay: 0.2s; }
+    .kpi-card:nth-child(3) .kpi-val { animation-delay: 0.3s; }
+    .kpi-card:nth-child(4) .kpi-val { animation-delay: 0.4s; }
+    .kpi-card:nth-child(5) .kpi-val { animation-delay: 0.5s; }
+    @keyframes fadeUp { to { opacity: 1; transform: none; } }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Manel Alouache</div>
+  <ul class="nav-links">
+    <li><a href="#about">À propos</a></li>
+    <li><a href="#competences">Compétences</a></li>
+    <li><a href="#missions">Missions & SAÉ</a></li>
+    <li><a href="#resultats">Résultats</a></li>
+    <li><a href="#cv" class="nav-cta">CV</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-eyebrow">e-Portfolio · BUT GEA GC2F · 2026</div>
+  <h1>Pilotage<br/>financier &<br/><span>fiabilité comptable</span></h1>
+  <p class="hero-subtitle">Apprentie en Finance — Comptabilité fournisseurs chez CARE France. Suivi des flux, contrôle interne, pilotage opérationnel sur un ERP multi-sites.</p>
+  <div class="hero-meta">
+    <div><strong>CARE France</strong>Pôle Finance — Comptes fournisseurs</div>
+    <div><strong>IUT Paris-Rives-de-Seine</strong>Promo 33B1 · GC2F</div>
+    <div><strong>Sept. 2025 → Juin 2026</strong>9 mois d'alternance</div>
+  </div>
+  <!-- KPI STRIP — signature -->
+  <div class="kpi-strip" id="kpiStrip">
+    <div class="kpi-card warn">
+      <div class="kpi-val">91,1%</div>
+      <div class="kpi-label">Taux paiement global</div>
+      <div class="kpi-bar"><div class="kpi-bar-fill" data-pct="91"></div></div>
+    </div>
+    <div class="kpi-card bad">
+      <div class="kpi-val">1 163</div>
+      <div class="kpi-label">Flux traités FY26</div>
+      <div class="kpi-bar"><div class="kpi-bar-fill" data-pct="100"></div></div>
+    </div>
+    <div class="kpi-card warn">
+      <div class="kpi-val">93,8%</div>
+      <div class="kpi-label">Conformité CB</div>
+      <div class="kpi-bar"><div class="kpi-bar-fill" data-pct="94"></div></div>
+    </div>
+    <div class="kpi-card ok">
+      <div class="kpi-val">11/11</div>
+      <div class="kpi-label">Comptes réconciliés</div>
+      <div class="kpi-bar"><div class="kpi-bar-fill" data-pct="100"></div></div>
+    </div>
+    <div class="kpi-card warn">
+      <div class="kpi-val">−44</div>
+      <div class="kpi-label">Factures en attente réduites</div>
+      <div class="kpi-bar"><div class="kpi-bar-fill" data-pct="73"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT / PITCH -->
+<section id="about" style="background: var(--white);">
+  <div class="about-layout">
+    <div class="about-left">
+      <div class="avatar-block">🎓</div>
+      <div class="about-name">Manel Alouache</div>
+      <div class="about-role">Étudiante BUT GEA GC2F — IUT Paris-Rives-de-Seine<br/>Apprentie Finance · CARE France</div>
+      <a href="#cv" class="cv-btn">Télécharger mon CV</a>
+      <dl class="info-grid" style="margin-top: 2rem;">
+        <div class="info-cell"><dt>Formation</dt><dd>BUT GEA GC2F</dd></div>
+        <div class="info-cell"><dt>Promo</dt><dd>2023–2026</dd></div>
+        <div class="info-cell"><dt>Entreprise</dt><dd>CARE France</dd></div>
+        <div class="info-cell"><dt>Tuteur</dt><dd>Rémy Dessagnat</dd></div>
+        <div class="info-cell"><dt>ERP</dt><dd>PPS / GAP</dd></div>
+        <div class="info-cell"><dt>Banques</dt><dd>BNP · SG · Ebury</dd></div>
+      </dl>
+    </div>
+    <div>
+      <div class="section-label">Pitch de présentation</div>
+      <div class="pitch-block">
+        <p>Je m'appelle Manel Alouache, étudiante en troisième année de BUT GEA, spécialité Gestion et Comptabilité des Flux Financiers, en alternance au pôle Finance de CARE France depuis septembre 2025.</p>
+        <p>Pendant neuf mois, j'ai été au cœur du processus fournisseurs d'une ONG internationale : saisie et contrôle de factures PO/WPO, réconciliation bancaire sur 11 comptes, suivi des dépenses par carte, préparation du paycycle hebdomadaire en lien avec un SSC à Manille, et reclassements comptables avec le responsable comptable Rémy Dessagnat.</p>
+        <div class="pitch-highlight">"Comment fiabiliser et centraliser le suivi des flux financiers fournisseurs pour sécuriser le processus de paiement et réduire les anomalies ?"</div>
+        <p>Face à cette problématique, j'ai conçu et déployé un tableau de bord opérationnel centralisant 1 163 flux FY26, mis en place des indicateurs de pilotage hebdomadaires, et contribué à réduire de 44 le nombre de factures en attente, tout en maintenant une réconciliation bancaire complète chaque mois.</p>
+        <p>Ce portfolio retrace ce parcours à travers les cinq compétences GC2F : Analyser · Décider · Piloter · Produire · Évaluer.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPÉTENCES -->
+<section id="competences">
+  <div class="section-label">5 Compétences GC2F</div>
+  <h2 class="section-title">Entrée par compétence</h2>
+  <p class="section-intro">Chaque compétence est illustrée par des preuves issues de mon apprentissage chez CARE France et de mes SAÉ académiques.</p>
+  <div class="comp-grid">
+
+    <div class="comp-card">
+      <div class="comp-number">01</div>
+      <div class="comp-name">Analyser</div>
+      <div class="comp-title">Analyser les processus de l'organisation dans son environnement</div>
+      <div class="comp-desc">Cartographie du flux fournisseur (QQOQCP), diagnostic des SI (GAP, PPS, Excel), analyse quantitative de 1 163 flux FY26, cartographie des 9 risques process, diagramme d'Ishikawa.</div>
+      <div class="comp-tags">
+        <span class="tag">QQOQCP</span><span class="tag">Cartographie risques</span><span class="tag">Ishikawa</span><span class="tag">SAÉ 6.GC2F.02</span>
+      </div>
+    </div>
+
+    <div class="comp-card">
+      <div class="comp-number">02</div>
+      <div class="comp-name">Décider</div>
+      <div class="comp-title">Concourir à la prise de décision en fonction des contraintes identifiées</div>
+      <div class="comp-desc">Participation aux décisions de paycycle (sélection et validation des paiements avec Rémy), construction d'indicateurs cibles et seuils d'alerte, élaboration de mesures préventives de minimisation des risques fournisseurs.</div>
+      <div class="comp-tags">
+        <span class="tag">KPIs</span><span class="tag">Paycycle</span><span class="tag">SAÉ 5.GC2F.02 BJCV</span><span class="tag">Plan de financement</span>
+      </div>
+    </div>
+
+    <div class="comp-card">
+      <div class="comp-number">03</div>
+      <div class="comp-name">Piloter</div>
+      <div class="comp-title">Améliorer les relations entre les parties prenantes de l'organisation</div>
+      <div class="comp-desc">Coordination avec le SSC Manille, relances hebdomadaires des titulaires CB, échanges quotidiens avec Fabio Perez et les contrôleuses de gestion Malika Maiz et Marie-Joëlle Masso-Touré. Animation de travaux de groupe dans le cadre des SAÉ.</div>
+      <div class="comp-tags">
+        <span class="tag">SSC Manille</span><span class="tag">Multi-parties prenantes</span><span class="tag">Travail collaboratif</span>
+      </div>
+    </div>
+
+    <div class="comp-card">
+      <div class="comp-number">04</div>
+      <div class="comp-name">Produire</div>
+      <div class="comp-title">Optimiser l'information comptable, fiscale et sociale produite</div>
+      <div class="comp-desc">Saisie et contrôle de factures PO/WPO dans PPS, traitement des dépenses CB (7 champs analytiques), saisie ARD, reclassements comptables (compte 139300, imputations DOM/INT), uploads GL mensuels.</div>
+      <div class="comp-tags">
+        <span class="tag">PPS ERP</span><span class="tag">Grand Livre</span><span class="tag">Reclassements</span><span class="tag">Analytique</span>
+      </div>
+    </div>
+
+    <div class="comp-card">
+      <div class="comp-number">05</div>
+      <div class="comp-name">Évaluer</div>
+      <div class="comp-title">Optimiser les outils d'analyse et de prévision de l'activité</div>
+      <div class="comp-desc">Tableau de bord FY26 centralisant 5 blocs (PO, WPO, NDF, CB, Paycycle), analyse avant/après des indicateurs, radar FY26 vs objectifs cible FY27. SAÉ : plan de financement et prévisionnel d'exploitation sur 4 ans (BJCV Mobilité Verte).</div>
+      <div class="comp-tags">
+        <span class="tag">Dashboard Excel</span><span class="tag">SWOT</span><span class="tag">Plan de financement</span><span class="tag">Trésorerie CT</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- MISSIONS & SAÉ -->
+<section id="missions" style="background: var(--white);">
+  <div class="section-label">Preuves de compétences</div>
+  <h2 class="section-title">Entrée par activité</h2>
+  <p class="section-intro">SAÉ académiques et missions d'apprentissage — double entrée par activité pour retrouver chaque preuve.</p>
+  <div class="missions-list">
+
+    <div class="mission-row">
+      <div>
+        <div class="mission-type">SAÉ 6 · Apprentissage</div>
+        <div class="mission-org">CARE France — Pôle Finance</div>
+      </div>
+      <div>
+        <div class="mission-name">Pilotage des flux fournisseurs et fiabilisation comptable</div>
+        <div class="mission-detail">Cartographie des flux, diagnostic SI, tableau de bord FY26, suivi PO/WPO/CB/Paycycle, reclassements, analyse SWOT finale. Problématique : centraliser et fiabiliser le suivi des flux fournisseurs.</div>
+      </div>
+      <div><span class="mission-badge">AC31.02 · AC31.03 · AC32.04 · AC34.02 · AC35.03</span></div>
+    </div>
+
+    <div class="mission-row">
+      <div>
+        <div class="mission-type">SAÉ 6.GC2F.01</div>
+        <div class="mission-org">Travail de groupe · 33B1</div>
+      </div>
+      <div>
+        <div class="mission-name">Accompagner le développement de l'entreprise — Lime</div>
+        <div class="mission-detail">Diagnostic financier de Lime (mobilité électrique) : équilibre financier vs transition écologique, axes de développement, KPIs 2024 (+16% CA, rentabilité 5,8%), points de vigilance (coefficient d'exploitation 97,46%).</div>
+      </div>
+      <div><span class="mission-badge">AC31.02 · AC31.03</span></div>
+    </div>
+
+    <div class="mission-row">
+      <div>
+        <div class="mission-type">SAÉ 5.GC2F.02</div>
+        <div class="mission-org">Travail de groupe · 33B1</div>
+      </div>
+      <div>
+        <div class="mission-name">Mettre en œuvre la reprise d'une entreprise — BJCV Mobilité Verte</div>
+        <div class="mission-detail">Plan de financement (1 364 607 € · 80% emprunt / 20% apport), prévisionnel d'exploitation 4 ans, stratégie de développement (vente vélos, réparation, accessoires), analyse des risques et sécurisation financière.</div>
+      </div>
+      <div><span class="mission-badge">AC32.03 · AC34.03 · AC35.03</span></div>
+    </div>
+
+    <div class="mission-row">
+      <div>
+        <div class="mission-type">Mission récurrente</div>
+        <div class="mission-org">CARE France — Pôle Finance</div>
+      </div>
+      <div>
+        <div class="mission-name">Réconciliation GL-Banque mensuelle</div>
+        <div class="mission-detail">Réconciliation mensuelle sur 11 comptes (BNP EUR/DON/ECO/FON/DIB/LIVRET + SG EUR/USD/AFD/LIVRET + Ebury). 99 réconciliations réalisées sur l'année, taux d'atteinte 100%.</div>
+      </div>
+      <div><span class="mission-badge">AC34.02 · AC35.04</span></div>
+    </div>
+
+    <div class="mission-row">
+      <div>
+        <div class="mission-type">Mission récurrente</div>
+        <div class="mission-org">CARE France — Pôle Finance</div>
+      </div>
+      <div>
+        <div class="mission-name">Suivi des dépenses carte bancaire</div>
+        <div class="mission-detail">Suivi de 8 porteurs (514 justificatifs, 93,8% conformes). Saisie PPS sur 7 champs analytiques, relances hebdomadaires, traitement des attestations sur honneur pour AG et EC.</div>
+      </div>
+      <div><span class="mission-badge">AC31.03 · AC34.02</span></div>
+    </div>
+
+    <div class="mission-row">
+      <div>
+        <div class="mission-type">Mission projet</div>
+        <div class="mission-org">CARE France — avec Rémy Dessagnat</div>
+      </div>
+      <div>
+        <div class="mission-name">Clean up compte 139300 et reclassements analytiques</div>
+        <div class="mission-detail">Analyse des grands livres pour identifier les anomalies d'imputation (voyages DOM/INT, mauvais comptes). Reclassements des factures sur les bons comptes comptables pour fiabiliser le contrôle de gestion.</div>
+      </div>
+      <div><span class="mission-badge">AC34.02GC2F</span></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- RÉSULTATS -->
+<section id="resultats">
+  <div class="section-label">Évaluation FY26</div>
+  <h2 class="section-title">Résultats & bilan critique</h2>
+  <p class="section-intro">Évolution des indicateurs entre le début du suivi et fin mai 2026. Analyse SWOT du dispositif mis en place.</p>
+
+  <!-- KPI avant/après -->
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1px; background: var(--border); margin-bottom: 4rem;">
+    <div style="background: var(--white); padding: 1.5rem;">
+      <div style="font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); margin-bottom: 0.8rem;">Taux paiement global</div>
+      <div style="display: flex; align-items: baseline; gap: 0.8rem;">
+        <span style="font-family:'Playfair Display',serif; font-size: 1.8rem; color: var(--muted);">91,1%</span>
+        <span style="font-size: 0.8rem; color: var(--muted);">→</span>
+        <span style="font-family:'Playfair Display',serif; font-size: 1.8rem; color: var(--honey);">93,8%</span>
+      </div>
+      <div style="font-size: 0.7rem; color: #2e7d32; margin-top: 0.3rem;">+2,7 pts</div>
+    </div>
+    <div style="background: var(--white); padding: 1.5rem;">
+      <div style="font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); margin-bottom: 0.8rem;">Factures en attente</div>
+      <div style="display: flex; align-items: baseline; gap: 0.8rem;">
+        <span style="font-family:'Playfair Display',serif; font-size: 1.8rem; color: var(--muted);">103</span>
+        <span style="font-size: 0.8rem; color: var(--muted);">→</span>
+        <span style="font-family:'Playfair Display',serif; font-size: 1.8rem; color: var(--honey);">59</span>
+      </div>
+      <div style="font-size: 0.7rem; color: #2e7d32; margin-top: 0.3rem;">−44 factures</div>
+    </div>
+    <div style="background: var(--white); padding: 1.5rem;">
+      <div style="font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); margin-bottom: 0.8rem;">Montant impayé factures</div>
+      <div style="display: flex; align-items: baseline; gap: 0.8rem;">
+        <span style="font-family:'Playfair Display',serif; font-size: 1.8rem; color: var(--muted);">1,5M€</span>
+        <span style="font-size: 0.8rem; color: var(--muted);">→</span>
+        <span style="font-family:'Playfair Display',serif; font-size: 1.8rem; color: var(--honey);">160K€</span>
+      </div>
+      <div style="font-size: 0.7rem; color: #2e7d32; margin-top: 0.3rem;">−1,34M€</div>
+    </div>
+    <div style="background: var(--white); padding: 1.5rem;">
+      <div style="font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); margin-bottom: 0.8rem;">Taux paiement WPO</div>
+      <div style="display: flex; align-items: baseline; gap: 0.8rem;">
+        <span style="font-family:'Playfair Display',serif; font-size: 1.8rem; color: var(--muted);">94,1%</span>
+        <span style="font-size: 0.8rem; color: var(--muted);">→</span>
+        <span style="font-family:'Playfair Display',serif; font-size: 1.8rem; color: #2e7d32;">95%</span>
+      </div>
+      <div style="font-size: 0.7rem; color: #2e7d32; margin-top: 0.3rem;">✓ Cible atteinte</div>
+    </div>
+  </div>
+
+  <!-- SWOT -->
+  <h3 style="font-family:'Playfair Display',serif; font-size: 1.3rem; margin-bottom: 1.5rem;">Analyse SWOT — Processus fournisseur CARE France</h3>
+  <div class="results-grid">
+    <div class="results-cell forces">
+      <h4>Forces</h4>
+      <ul>
+        <li>Dashboard centralisateur opérationnel</li>
+        <li>Réconciliation 11/11 comptes atteinte</li>
+        <li>CB à 93,8% grâce aux relances</li>
+        <li>Paycycle formalisé avec Rémy</li>
+        <li>Double vérification SIRET/RIB en place</li>
+        <li>Réduction de 44 factures en attente</li>
+      </ul>
+    </div>
+    <div class="results-cell faiblesses">
+      <h4>Faiblesses</h4>
+      <ul>
+        <li>Dashboard mis à jour manuellement</li>
+        <li>AG et EC en retard de justificatifs</li>
+        <li>Taux PO encore à 88% (cible non atteinte)</li>
+        <li>Reclassements non encore finalisés</li>
+        <li>Pas de procédures écrites formalisées</li>
+        <li>Dépendance au SSC Manille</li>
+      </ul>
+    </div>
+    <div class="results-cell opps">
+      <h4>Opportunités</h4>
+      <ul>
+        <li>Automatisation des relances CB</li>
+        <li>Facturation électronique obligatoire 2026</li>
+        <li>Liaison directe PPS → dashboard</li>
+        <li>Formalisation des procédures</li>
+        <li>Clôtures mensuelles structurées</li>
+        <li>Sensibilisation des pôles aux délais</li>
+      </ul>
+    </div>
+    <div class="results-cell menaces">
+      <h4>Menaces</h4>
+      <ul>
+        <li>Approbations tardives des managers</li>
+        <li>Risque fraude fournisseur (RIB falsifié)</li>
+        <li>Turn-over équipe → perte des process</li>
+        <li>Contraintes bailleurs / audits externes</li>
+        <li>Dépenses CB sans justificatif en audit</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Recommandations -->
+  <h3 style="font-family:'Playfair Display',serif; font-size: 1.3rem; margin: 3rem 0 1.5rem;">Perspectives d'amélioration</h3>
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1px; background: var(--border);">
+    <div style="background: var(--white); padding: 1.5rem;">
+      <div style="font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--bordeaux); margin-bottom: 0.5rem;">Court terme</div>
+      <div style="font-size: 0.88rem; font-weight: 600; color: var(--slate); margin-bottom: 0.4rem;">Automatiser les relances CB</div>
+      <div style="font-size: 0.8rem; color: var(--muted);">Atteindre 100% de conformité via rappels automatiques aux titulaires.</div>
+    </div>
+    <div style="background: var(--white); padding: 1.5rem;">
+      <div style="font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--bordeaux); margin-bottom: 0.5rem;">Court terme</div>
+      <div style="font-size: 0.88rem; font-weight: 600; color: var(--slate); margin-bottom: 0.4rem;">Formaliser les procédures écrites</div>
+      <div style="font-size: 0.8rem; color: var(--muted);">Pérenniser les bonnes pratiques et sécuriser la continuité du service.</div>
+    </div>
+    <div style="background: var(--white); padding: 1.5rem;">
+      <div style="font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--honey); margin-bottom: 0.5rem;">Moyen terme</div>
+      <div style="font-size: 0.88rem; font-weight: 600; color: var(--slate); margin-bottom: 0.4rem;">Clôtures mensuelles structurées</div>
+      <div style="font-size: 0.8rem; color: var(--muted);">Fiabiliser les arrêtés de comptes et réduire les écarts GL-Banque.</div>
+    </div>
+    <div style="background: var(--white); padding: 1.5rem;">
+      <div style="font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--slate); margin-bottom: 0.5rem;">Long terme</div>
+      <div style="font-size: 0.88rem; font-weight: 600; color: var(--slate); margin-bottom: 0.4rem;">Anticiper la facturation électronique</div>
+      <div style="font-size: 0.8rem; color: var(--muted);">Sécuriser SIRET/RIB avant l'obligation légale 2026 et automatiser les flux.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CV -->
+<section id="cv" style="background: var(--white);">
+  <div class="section-label">Curriculum Vitae</div>
+  <h2 class="section-title">Mon parcours</h2>
+  <p class="section-intro">Remplace ce bloc par ton CV téléchargeable. Sur Wix/WordPress, tu peux ajouter un bouton de téléchargement lié à ton fichier PDF.</p>
+  <div style="border: 2px dashed var(--border); padding: 4rem 2rem; text-align: center; max-width: 600px; color: var(--muted);">
+    <div style="font-size: 2.5rem; margin-bottom: 1rem;">📄</div>
+    <div style="font-size: 1rem; font-weight: 600; color: var(--slate); margin-bottom: 0.5rem;">CV Manel Alouache</div>
+    <div style="font-size: 0.85rem; margin-bottom: 1.5rem;">Insère ici ton CV PDF via le gestionnaire de fichiers Wix / WordPress</div>
+    <a href="#" class="cv-btn" style="display: inline-block;">Télécharger le CV (PDF)</a>
+  </div>
+
+  <div class="divider" style="margin-top: 3rem;"></div>
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; max-width: 800px; margin-top: 2rem;">
+    <div>
+      <h3 style="font-family:'Playfair Display',serif; font-size: 1.1rem; margin-bottom: 1.2rem;">Formation</h3>
+      <div style="display: flex; flex-direction: column; gap: 1.2rem; font-size: 0.86rem;">
+        <div><div style="color: var(--bordeaux); font-weight: 600;">2023 – 2026</div><div style="font-weight: 600;">BUT GEA — Gestion et Comptabilité des Flux Financiers</div><div style="color: var(--muted);">IUT Paris-Rives-de-Seine</div></div>
+      </div>
+    </div>
+    <div>
+      <h3 style="font-family:'Playfair Display',serif; font-size: 1.1rem; margin-bottom: 1.2rem;">Compétences techniques</h3>
+      <div style="display: flex; flex-wrap: wrap; gap: 0.4rem; font-size: 0.78rem;">
+        <span class="tag" style="background: var(--cream);">PPS ERP</span>
+        <span class="tag" style="background: var(--cream);">GAP (Teams)</span>
+        <span class="tag" style="background: var(--cream);">Excel avancé</span>
+        <span class="tag" style="background: var(--cream);">BNP Entreprises</span>
+        <span class="tag" style="background: var(--cream);">Société Générale Pro</span>
+        <span class="tag" style="background: var(--cream);">Réconciliation bancaire</span>
+        <span class="tag" style="background: var(--cream);">Comptabilité fournisseurs</span>
+        <span class="tag" style="background: var(--cream);">Contrôle interne</span>
+        <span class="tag" style="background: var(--cream);">Reporting financier</span>
+        <span class="tag" style="background: var(--cream);">Plan de financement</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div><strong>Manel Alouache</strong> · BUT GEA GC2F 2026 · IUT Paris-Rives-de-Seine</div>
+  <div>Apprentissage · CARE France · Pôle Finance</div>
+  <div>Portfolio évalué lors de la soutenance — semaine du 22 juin 2026</div>
+</footer>
+
+<script>
+  // KPI bar animation on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.querySelectorAll('.kpi-bar-fill').forEach(bar => {
+          bar.style.width = bar.dataset.pct + '%';
+        });
+      }
+    });
+  }, { threshold: 0.3 });
+  const strip = document.getElementById('kpiStrip');
+  if (strip) observer.observe(strip);
+</script>
+</body>
+</html>
